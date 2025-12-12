@@ -1,0 +1,19 @@
+/* Custom font definition (Mặc dù đã được định nghĩa trong Tailwind config, nhưng thêm vào đây để đảm bảo) */
+
+body {
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+
+
+/* Custom scrollbar hiding (Dùng cho các phần tử có class hide-scrollbar) */
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    /* For IE and Edge */
+    scrollbar-width: none;
+    /* For Firefox */
+}

@@ -1,0 +1,16 @@
+/* assets/css/complete.css */
+
+/* Custom scrollbar for better aesthetic in dark mode */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #221a11; /* background-dark */
+}
+::-webkit-scrollbar-thumb {
+    background: #483623; /* border-dark */
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #ee8c2b; /* primary color */
+}

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title id="page-title">Chi tiết sản phẩm - Cafe Night</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-dark": "#221a11",
+                        "surface-highlight": "#483623",
+                        "text-secondary": "#c9ad92"
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <link href="style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+        <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-surface-highlight bg-surface-dark px-4 py-3 md:px-10">
+            <div class="flex items-center gap-4 md:gap-8">
+                <div class="flex items-center gap-4 text-white">
+                    <div class="size-8 text-primary">
+                        <a href="../trang_chu/trangchu.html"><span class="material-symbols-outlined text-3xl">coffee</span></a>
+                    </div>
+                    <a href="../trang_chu/trangchu.html"><h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">Cafe Night</h2></a>
+                </div>
+                <nav class="flex items-center gap-4 md:gap-9 hidden md:flex">
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="../trang_chu/trangchu.html">Trang chủ</a>
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Khuyến mãi</a>
+                </nav>
+            </div>
+            <div class="flex flex-1 justify-end gap-4 md:gap-8">
+                <label class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+                    <div class="flex w-full flex-1 items-stretch rounded-xl h-full group focus-within:ring-2 ring-primary/50 transition-all">
+                        <div class="text-text-secondary flex border-none bg-surface-highlight items-center justify-center pl-4 rounded-l-xl border-r-0">
+                            <span class="material-symbols-outlined">search</span>
+                        </div>
+                        <input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-white focus:outline-0 focus:ring-0 border-none bg-surface-highlight focus:border-none h-full placeholder:text-text-secondary px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Tìm kiếm món..." value=""/>
+                    </div>
+                </label>
+                <div class="flex gap-2">
+                    <a href="../gio_hang/giohang.html" class="flex items-center justify-center overflow-hidden rounded-xl h-10 bg-surface-highlight hover:bg-surface-highlight/80 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-3 transition-colors relative" id="cart-button">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span id="cart-count" class="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">2</span>
+                    </a>
+                    <button class="flex items-center justify-center overflow-hidden rounded-xl h-10 bg-surface-highlight hover:bg-surface-highlight/80 text-white gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-3 transition-colors">
+                        <span class="material-symbols-outlined">account_circle</span>
+                    </button>
+                    <button class="md:hidden flex items-center justify-center overflow-hidden rounded-xl h-10 bg-surface-highlight text-white px-3">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <main class="layout-container flex h-full grow flex-col">
+            <div class="md:px-40 px-4 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+                    <div class="flex flex-wrap gap-2 px-4 py-4 mb-4">
+                        <a class="text-text-secondary hover:text-primary text-sm font-medium leading-normal transition-colors" href="../trang_chu/trangchu.html">Trang chủ</a>
+                        <span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+                        <a class="text-text-secondary hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Thực đơn</a>
+                        <span class="text-text-secondary text-sm font-medium leading-normal">/</span>
+                        <span class="text-white text-sm font-medium leading-normal" id="product-name-breadcrumb">Cà phê Muối Night</span>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 px-4 pb-12">
+                        <div class="lg:col-span-7 flex flex-col gap-4">
+                            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-surface-highlight group">
+                                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" id="main-product-image" style="background-image: url('');"></div>
+                                <div class="absolute top-4 left-4 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Bestseller</div>
+                            </div>
+                            <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-2">
+                                <button class="relative w-24 aspect-square rounded-xl overflow-hidden border-2 border-primary cursor-pointer flex-shrink-0">
+                                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('');"></div>
+                                </button>
+                                <button class="relative w-24 aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-text-secondary cursor-pointer flex-shrink-0">
+                                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('');"></div>
+                                </button>
+                                <button class="relative w-24 aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-text-secondary cursor-pointer flex-shrink-0">
+                                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('');"></div>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 flex flex-col gap-6">
+                            <div>
+                                <h1 class="text-white text-3xl md:text-4xl font-bold leading-tight mb-2" id="product-name">Cà phê Muối Night</h1>
+                                <div class="flex items-center gap-2 mb-4">
+                                    <div class="flex text-primary" id="product-rating-stars">
+                                        </div>
+                                    <span class="text-text-secondary text-sm" id="product-rating-count">(120 đánh giá)</span>
+                                </div>
+                                <p class="text-3xl font-bold text-primary mb-4" id="base-price">45.000đ</p>
+                                <p class="text-text-secondary text-base leading-relaxed" id="product-description">
+                                    Sự kết hợp hoàn hảo giữa vị đắng đậm đà của cà phê Robusta rang mộc và lớp kem muối béo ngậy, mặn mà đặc trưng. Một thức uống đánh thức mọi giác quan trong đêm.
+                                </p>
+                            </div>
+                            <hr class="border-surface-highlight" />
+                            <div class="flex flex-col gap-6">
+                                <div class="flex flex-col gap-3">
+                                    <span class="text-white font-bold text-sm uppercase tracking-wide">Kích thước</span>
+                                    <div class="flex flex-wrap gap-3" id="size-options">
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-size" name="size" type="radio" data-price-modifier="0" value="S" checked/>
+                                            <div class="px-6 py-2 rounded-lg bg-surface-highlight border border-transparent text-text-secondary peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary font-medium transition-all hover:bg-surface-highlight/80">
+                                                Nhỏ (S)
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-size" name="size" type="radio" data-price-modifier="5000" value="M"/>
+                                            <div class="px-6 py-2 rounded-lg bg-surface-highlight border border-transparent text-text-secondary peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary font-medium transition-all hover:bg-surface-highlight/80">
+                                                Vừa (M) <span class="text-xs opacity-80">+5k</span>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-size" name="size" type="radio" data-price-modifier="10000" value="L"/>
+                                            <div class="px-6 py-2 rounded-lg bg-surface-highlight border border-transparent text-text-secondary peer-checked:bg-primary/20 peer-checked:border-primary peer-checked:text-primary font-medium transition-all hover:bg-surface-highlight/80">
+                                                Lớn (L) <span class="text-xs opacity-80">+10k</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <span class="text-white font-bold text-sm uppercase tracking-wide">Độ ngọt</span>
+                                    <div class="flex flex-wrap gap-2" id="sugar-options">
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-sugar" name="sugar" type="radio" value="0%"/>
+                                            <div class="w-12 h-10 flex items-center justify-center rounded-lg bg-surface-highlight text-text-secondary peer-checked:bg-white peer-checked:text-surface-dark font-medium transition-all text-sm">0%</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-sugar" name="sugar" type="radio" value="30%"/>
+                                            <div class="w-12 h-10 flex items-center justify-center rounded-lg bg-surface-highlight text-text-secondary peer-checked:bg-white peer-checked:text-surface-dark font-medium transition-all text-sm">30%</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input checked class="peer sr-only option-sugar" name="sugar" type="radio" value="50%"/>
+                                            <div class="w-12 h-10 flex items-center justify-center rounded-lg bg-surface-highlight text-text-secondary peer-checked:bg-white peer-checked:text-surface-dark font-medium transition-all text-sm">50%</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-sugar" name="sugar" type="radio" value="70%"/>
+                                            <div class="w-12 h-10 flex items-center justify-center rounded-lg bg-surface-highlight text-text-secondary peer-checked:bg-white peer-checked:text-surface-dark font-medium transition-all text-sm">70%</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input class="peer sr-only option-sugar" name="sugar" type="radio" value="100%"/>
+                                            <div class="w-12 h-10 flex items-center justify-center rounded-lg bg-surface-highlight text-text-secondary peer-checked:bg-white peer-checked:text-surface-dark font-medium transition-all text-sm">100%</div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-3">
+                                    <span class="text-white font-bold text-sm uppercase tracking-wide">Thêm Topping</span>
+                                    <div class="flex flex-col gap-2" id="topping-options">
+                                        <label class="flex items-center justify-between p-3 rounded-lg bg-surface-highlight/50 cursor-pointer hover:bg-surface-highlight transition-colors group">
+                                            <div class="flex items-center gap-3">
+                                                <input class="rounded border-text-secondary bg-transparent text-primary focus:ring-primary h-5 w-5 option-topping" type="checkbox" data-topping-price="10000" value="Kem Muối"/>
+                                                <span class="text-text-secondary group-hover:text-white transition-colors">Thêm Kem Muối</span>
+                                            </div>
+                                            <span class="text-primary font-medium">+10.000đ</span>
+                                        </label>
+                                        <label class="flex items-center justify-between p-3 rounded-lg bg-surface-highlight/50 cursor-pointer hover:bg-surface-highlight transition-colors group">
+                                            <div class="flex items-center gap-3">
+                                                <input class="rounded border-text-secondary bg-transparent text-primary focus:ring-primary h-5 w-5 option-topping" type="checkbox" data-topping-price="5000" value="Trân châu đen"/>
+                                                <span class="text-text-secondary group-hover:text-white transition-colors">Trân châu đen</span>
+                                            </div>
+                                            <span class="text-primary font-medium">+5.000đ</span>
+                                        </label>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-4 mt-4 pt-4 border-t border-surface-highlight">
+                                <div class="flex items-center rounded-xl bg-surface-highlight h-12 w-fit">
+                                    <button class="w-12 h-full flex items-center justify-center text-white hover:text-primary transition-colors" id="btn-qty-minus">
+                                        <span class="material-symbols-outlined">remove</span>
+                                    </button>
+                                    <input class="w-10 bg-transparent border-none text-center text-white font-bold focus:ring-0" readonly id="quantity-input" type="text" value="1" />
+                                    <button class="w-12 h-full flex items-center justify-center text-white hover:text-primary transition-colors" id="btn-qty-plus">
+                                        <span class="material-symbols-outlined">add</span>
+                                    </button>
+                                </div>
+                                <a href="../gio_hang/giohang.html" class="flex-1 h-12 bg-primary hover:bg-primary/90 text-white rounded-xl font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20" id="add-to-cart-btn">
+                                    <span class="material-symbols-outlined">shopping_cart_checkout</span>
+                                    Thêm vào giỏ hàng - <span id="final-price">45.000đ</span>
+                                </a>
+                                <button class="h-12 w-12 rounded-xl border border-surface-highlight flex items-center justify-center text-text-secondary hover:text-red-500 hover:border-red-500/50 hover:bg-red-500/10 transition-all" id="favorite-btn" data-is-favorite="false">
+                                    <span class="material-symbols-outlined">favorite</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 py-12 border-t border-surface-highlight">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                            <div class="lg:col-span-4">
+                                <h3 class="text-white text-xl font-bold mb-6">Đánh giá & Nhận xét</h3>
+                                <div class="bg-surface-highlight/30 rounded-2xl p-6">
+                                    <div class="flex flex-col gap-2 mb-6">
+                                        <div class="flex items-end gap-3">
+                                            <p class="text-white text-5xl font-black leading-none">4.8</p>
+                                            <div class="mb-1">
+                                                <div class="flex text-primary text-sm gap-0.5">
+                                                    <span class="material-symbols-outlined font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined font-variation-settings-fill">star_half</span>
+                                                </div>
+                                                <p class="text-text-secondary text-xs mt-1">Dựa trên 120 đánh giá</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-[20px_1fr_40px] items-center gap-y-2 gap-x-3">
+                                        <p class="text-white text-xs font-medium">5</p>
+                                        <div class="h-2 w-full bg-surface-highlight rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 80%"></div></div>
+                                        <p class="text-text-secondary text-xs text-right">80%</p>
+                                        <p class="text-white text-xs font-medium">4</p>
+                                        <div class="h-2 w-full bg-surface-highlight rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 15%"></div></div>
+                                        <p class="text-text-secondary text-xs text-right">15%</p>
+                                        <p class="text-white text-xs font-medium">3</p>
+                                        <div class="h-2 w-full bg-surface-highlight rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 3%"></div></div>
+                                        <p class="text-text-secondary text-xs text-right">3%</p>
+                                        <p class="text-white text-xs font-medium">2</p>
+                                        <div class="h-2 w-full bg-surface-highlight rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 1%"></div></div>
+                                        <p class="text-text-secondary text-xs text-right">1%</p>
+                                        <p class="text-white text-xs font-medium">1</p>
+                                        <div class="h-2 w-full bg-surface-highlight rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: 1%"></div></div>
+                                        <p class="text-text-secondary text-xs text-right">1%</p>
+                                    </div>
+                                    <button class="w-full mt-6 py-3 rounded-xl border border-primary text-primary font-bold text-sm hover:bg-primary hover:text-white transition-colors" id="write-review-btn">
+                                        Viết đánh giá
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 flex flex-col gap-6" id="review-list">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="text-white font-bold text-lg">Gần đây nhất</h4>
+                                    <div class="flex gap-2">
+                                        <button class="p-2 text-primary bg-primary/10 rounded-lg"><span class="material-symbols-outlined text-lg">sort</span></button>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-highlight/10 p-4 rounded-xl border border-surface-highlight/50">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-surface-highlight flex items-center justify-center text-text-secondary overflow-hidden">
+                                                <img alt="User Avatar" class="w-full h-full object-cover" src=""/>
+                                            </div>
+                                            <div>
+                                                <p class="text-white font-bold text-sm">Nguyễn Thùy Linh</p>
+                                                <div class="flex text-primary text-xs">
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="text-text-secondary text-xs">2 ngày trước</span>
+                                    </div>
+                                    <p class="text-text-secondary text-sm leading-relaxed">
+                                        Cà phê rất ngon, vị muối vừa phải không bị quá mặn. Lớp kem béo ngậy siêu đỉnh. Sẽ ủng hộ quán dài dài!
+                                    </p>
+                                    <div class="flex gap-2 mt-3">
+                                        <div class="w-16 h-16 rounded-lg bg-surface-highlight overflow-hidden">
+                                            <div class="w-full h-full bg-cover bg-center" style="background-image: url('');"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-highlight/10 p-4 rounded-xl border border-surface-highlight/50">
+                                    <div class="flex justify-between items-start mb-3">
+                                        <div class="flex gap-3">
+                                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-orange-700 flex items-center justify-center text-white font-bold">H</div>
+                                            <div>
+                                                <p class="text-white font-bold text-sm">Hoàng Minh</p>
+                                                <div class="flex text-primary text-xs">
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px] font-variation-settings-fill">star</span>
+                                                    <span class="material-symbols-outlined text-[14px]">star</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="text-text-secondary text-xs">5 ngày trước</span>
+                                    </div>
+                                    <p class="text-text-secondary text-sm leading-relaxed">
+                                        Không gian quán buổi tối rất chill. Cà phê ổn áp trong tầm giá. Mình order 50% đường uống vừa miệng.
+                                    </p>
+                                </div>
+                                <button class="mx-auto text-text-secondary hover:text-white text-sm font-medium py-2 transition-colors">Xem thêm đánh giá</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 py-8 pb-16">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-white text-2xl font-bold">Có thể bạn sẽ thích</h3>
+                            <div class="flex gap-2">
+                                <button class="w-8 h-8 rounded-full border border-surface-highlight flex items-center justify-center text-text-secondary hover:bg-surface-highlight hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                                </button>
+                                <button class="w-8 h-8 rounded-full border border-surface-highlight flex items-center justify-center text-text-secondary hover:bg-surface-highlight hover:text-white transition-colors">
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex overflow-x-auto hide-scrollbar gap-6 pb-4">
+                            <div class="min-w-[240px] md:min-w-[280px] bg-surface-highlight/20 rounded-2xl p-3 flex flex-col gap-3 group cursor-pointer border border-transparent hover:border-surface-highlight transition-all hover:-translate-y-1">
+                                <div class="w-full aspect-square rounded-xl overflow-hidden relative">
+                                    <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('');"></div>
+                                    <button class="absolute top-2 right-2 p-1.5 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-primary transition-colors">
+                                        <span class="material-symbols-outlined text-sm">favorite</span>
+                                    </button>
+                                </div>
+                                <div class="px-1 pb-2">
+                                    <h4 class="text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors">Cold Brew Cam Sả</h4>
+                                    <p class="text-text-secondary text-xs line-clamp-2 mb-3">Thanh mát, giải nhiệt với hương cam tự nhiên.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-primary font-bold text-lg">55.000đ</span>
+                                        <button class="p-2 rounded-lg bg-surface-highlight text-white hover:bg-primary transition-colors">
+                                            <span class="material-symbols-outlined text-sm">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="min-w-[240px] md:min-w-[280px] bg-surface-highlight/20 rounded-2xl p-3 flex flex-col gap-3 group cursor-pointer border border-transparent hover:border-surface-highlight transition-all hover:-translate-y-1">
+                                <div class="w-full aspect-square rounded-xl overflow-hidden relative">
+                                    <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('');"></div>
+                                    <button class="absolute top-2 right-2 p-1.5 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-primary transition-colors">
+                                        <span class="material-symbols-outlined text-sm">favorite</span>
+                                    </button>
+                                </div>
+                                <div class="px-1 pb-2">
+                                    <h4 class="text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors">Latte Nóng</h4>
+                                    <p class="text-text-secondary text-xs line-clamp-2 mb-3">Hương vị cổ điển, nhẹ nhàng cho buổi sáng.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-primary font-bold text-lg">40.000đ</span>
+                                        <button class="p-2 rounded-lg bg-surface-highlight text-white hover:bg-primary transition-colors">
+                                            <span class="material-symbols-outlined text-sm">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="min-w-[240px] md:min-w-[280px] bg-surface-highlight/20 rounded-2xl p-3 flex flex-col gap-3 group cursor-pointer border border-transparent hover:border-surface-highlight transition-all hover:-translate-y-1">
+                                <div class="w-full aspect-square rounded-xl overflow-hidden relative">
+                                    <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('');"></div>
+                                    <button class="absolute top-2 right-2 p-1.5 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-primary transition-colors">
+                                        <span class="material-symbols-outlined text-sm">favorite</span>
+                                    </button>
+                                </div>
+                                <div class="px-1 pb-2">
+                                    <h4 class="text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors">Matcha Đá Xay</h4>
+                                    <p class="text-text-secondary text-xs line-clamp-2 mb-3">Trà xanh Nhật Bản kết hợp đá xay mát lạnh.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-primary font-bold text-lg">59.000đ</span>
+                                        <button class="p-2 rounded-lg bg-surface-highlight text-white hover:bg-primary transition-colors">
+                                            <span class="material-symbols-outlined text-sm">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="min-w-[240px] md:min-w-[280px] bg-surface-highlight/20 rounded-2xl p-3 flex flex-col gap-3 group cursor-pointer border border-transparent hover:border-surface-highlight transition-all hover:-translate-y-1">
+                                <div class="w-full aspect-square rounded-xl overflow-hidden relative">
+                                    <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('');"></div>
+                                    <button class="absolute top-2 right-2 p-1.5 rounded-full bg-black/40 text-white backdrop-blur-sm hover:bg-primary transition-colors">
+                                        <span class="material-symbols-outlined text-sm">favorite</span>
+                                    </button>
+                                </div>
+                                <div class="px-1 pb-2">
+                                    <h4 class="text-white font-bold text-lg mb-1 group-hover:text-primary transition-colors">Bánh Tiramisu</h4>
+                                    <p class="text-text-secondary text-xs line-clamp-2 mb-3">Bánh ngọt hoàn hảo để dùng kèm cà phê.</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-primary font-bold text-lg">35.000đ</span>
+                                        <button class="p-2 rounded-lg bg-surface-highlight text-white hover:bg-primary transition-colors">
+                                            <span class="material-symbols-outlined text-sm">add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="bg-surface-dark border-t border-surface-highlight py-10 px-4 md:px-10">
+            <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h5 class="text-white font-bold text-lg mb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">coffee</span> Cafe Night
+                    </h5>
+                    <p class="text-text-secondary text-sm leading-relaxed mb-4">
+                        Nơi những tâm hồn đồng điệu gặp gỡ bên ly cà phê đậm đà. Mở cửa 24/7 phục vụ bạn.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-lg mb-4">Liên kết</h5>
+                    <ul class="flex flex-col gap-2">
+                        <li><a class="text-text-secondary hover:text-primary text-sm transition-colors" href="#">Về chúng tôi</a></li>
+                        <li><a class="text-text-secondary hover:text-primary text-sm transition-colors" href="#">Thực đơn</a></li>
+                        <li><a class="text-text-secondary hover:text-primary text-sm transition-colors" href="#">Tuyển dụng</a></li>
+                        <li><a class="text-text-secondary hover:text-primary text-sm transition-colors" href="#">Chính sách bảo mật</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-lg mb-4">Liên hệ</h5>
+                    <ul class="flex flex-col gap-2">
+                        <li class="flex items-center gap-2 text-text-secondary text-sm">
+                            <span class="material-symbols-outlined text-sm">location_on</span> 123 Đường Cà Phê, Hà Nội
+                        </li>
+                        <li class="flex items-center gap-2 text-text-secondary text-sm">
+                            <span class="material-symbols-outlined text-sm">call</span> 090 123 4567
+                        </li>
+                        <li class="flex items-center gap-2 text-text-secondary text-sm">
+                            <span class="material-symbols-outlined text-sm">mail</span> hello@cafenight.vn
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold text-lg mb-4">Đăng ký nhận tin</h5>
+                    <div class="flex flex-col gap-3">
+                        <input class="bg-surface-highlight border-none rounded-lg text-white placeholder:text-text-secondary px-4 py-2 text-sm focus:ring-1 focus:ring-primary" placeholder="Email của bạn" type="email" />
+                        <button class="bg-primary text-white font-bold py-2 rounded-lg text-sm hover:bg-primary">Đăng ký</button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+   
+</body>
+
+</html>
